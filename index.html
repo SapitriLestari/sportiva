@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SPORTIVA - Sistem manajemen inventaris dan penjualan perlengkapan olahraga.">
+  <title>Dashboard | SPORTIVA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">S</span><span>SPORTIVA<small>SPORTS STORE</small></span></a>
+      <div class="side-label">MENU UTAMA</div>
+      <nav class="nav-menu">
+        <a class="nav-link active" href="index.html"><span>▦</span> Dashboard</a>
+        <a class="nav-link" href="products.html"><span>▣</span> Data Produk</a>
+        <a class="nav-link" href="sales.html"><span>↗</span> Transaksi</a>
+        <a class="nav-link" href="reports.html"><span>▤</span> Laporan</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="help-card"><span class="help-icon">♡</span><b>Butuh bantuan?</b><p>Kelola tokomu dengan lebih mudah bersama SPORTIVA.</p></div><div class="profile"><div class="avatar">SL</div><div><b>Sapitri Lestari</b><small>Administrator</small></div><span class="dots">•••</span></div></div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button><div><span class="eyebrow">OVERVIEW</span><h1>Dashboard</h1></div><div class="top-actions"><span class="today" id="todayLabel"></span><div class="top-avatar">SL</div></div></header>
+      <section class="welcome-banner"><div><span class="banner-tag">SPORTIVA MANAGEMENT</span><h2>Halo, Sapitri! <span>✦</span></h2><p>Siap membuat tokomu semakin berkembang hari ini?</p><a class="btn btn-light" href="sales.html">＋ Buat transaksi</a></div><div class="banner-art" aria-hidden="true"><div class="art-circle">🏀</div><div class="art-ball">⚽</div><div class="art-star">✦</div></div></section>
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Total Produk</span><span class="stat-icon pink">▣</span></div><strong id="totalProducts">0</strong><small>Jenis produk terdaftar</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Total Stok</span><span class="stat-icon purple">▤</span></div><strong id="totalStock">0</strong><small>Unit tersedia di toko</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Transaksi</span><span class="stat-icon peach">↗</span></div><strong id="totalTransactions">0</strong><small>Transaksi tersimpan</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Omzet Penjualan</span><span class="stat-icon green">Rp</span></div><strong class="currency-stat" id="totalRevenue">Rp0</strong><small>Total seluruh penjualan</small></article>
+      </section>
+      <section class="content-grid">
+        <article class="panel"><div class="panel-heading"><div><span class="eyebrow">RINGKASAN</span><h3>Aktivitas penjualan</h3></div><a class="text-link" href="reports.html">Lihat laporan →</a></div><div class="chart-wrap"><div class="chart-y"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div><div class="chart-area"><div class="chart-grid"><i></i><i></i><i></i><i></i><i></i></div><div class="bars" id="salesChart"></div><div class="chart-x"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>Mei</span><span>Jun</span><span>Jul</span></div></div></div><p class="chart-note">Grafik ilustrasi aktivitas bulanan berdasarkan data transaksi yang tersimpan.</p></article>
+        <article class="panel low-stock-panel"><div class="panel-heading"><div><span class="eyebrow">PERLU DIPANTAU</span><h3>Stok menipis</h3></div><span class="mini-count" id="lowStockCount">0</span></div><div id="lowStockList" class="compact-list"></div><a class="btn btn-outline full-btn" href="products.html">Kelola stok produk</a></article>
+      </section>
+      <section class="panel recent-panel"><div class="panel-heading"><div><span class="eyebrow">TERBARU</span><h3>Transaksi terakhir</h3></div><a class="text-link" href="sales.html">Semua transaksi →</a></div><div class="table-scroll"><table><thead><tr><th>ID TRANSAKSI</th><th>PELANGGAN</th><th>TANGGAL</th><th>TOTAL</th><th>STATUS</th></tr></thead><tbody id="recentTransactions"></tbody></table></div></section>
+      <footer>© 2026 SPORTIVA · Inventory & Sales Management <span>Made with care ♡</span></footer>
+    </main>
+  </div>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script><script src="js/app.js"></script><script>document.addEventListener('DOMContentLoaded',()=>{renderDashboard();setDateLabel();});</script>
+</body></html>
